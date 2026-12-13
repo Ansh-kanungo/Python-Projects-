@@ -1,0 +1,116 @@
+"""
+## 1. Problem Statement
+
+A college has collected marks of five students
+in three subjects: Mathematics, Science and English.
+The objective is to analyse student performance
+using Python.
+
+## 2. Questions to be Answered
+
+1. What is the average score of each student?
+2. Who is the highest-performing student?
+3. What is the average score in each subject?
+4. How many students scored above 75?
+5. Which subject has the highest average marks?
+"""
+
+data = {
+    "Name": ["Manish", "Diya", "Yusuf", "Mahi", "Kunal"],
+    "Math": [85, 92, 70, 88, 60],
+    "Science": [78, 88, 75, 91, 65],
+    "English": [92, 95, 68, 84, 72]
+}
+df = pd.DataFrame(data)
+
+# Step 2: Calculate average marks
+
+df["Average"] = df[
+    ["Math", "Science", "English"]
+].mean(axis=1)
+
+# Step 3: Display student performance
+
+print("STUDENT PERFORMANCE ANALYSIS")
+print("--------------------------------")
+
+print("\nStudent-wise Average Marks:")
+
+print(
+    df[["Name", "Average"]].to_string(
+        index=False,
+        formatters={"Average": "{:.2f}".format}
+    )
+)
+
+# Step 4: Find the top-performing student
+
+topper = df.loc[df["Average"].idxmax()]
+
+print("\nTop Performing Student:")
+print("Name:", topper["Name"])
+print("Average:", round(topper["Average"], 2))
+
+# Step 5: Calculate subject-wise averages
+
+subject_averages = df[
+    ["Math", "Science", "English"]
+].mean()
+
+print("\nSubject-wise Average Marks:")
+print(subject_averages.round(2))
+
+# Step 6: Count students scoring above 75
+
+count = (df["Average"] > 75).sum()
+
+print("\nStudents scoring above 75:", count)
+
+# Step 7: Create bar chart
+
+subject_averages.plot(
+    kind="bar",
+    title="Average Marks by Subject",
+    xlabel="Subjects",
+    ylabel="Average Marks",
+    rot=0
+)
+
+plt.tight_layout()
+plt.savefig("subject_averages.png")
+plt.show()
+
+# Step 8: Save analysed data
+
+df.to_csv("student_performance.csv", index=False)
+
+print("\nAnalysis completed successfully!")
+
+'''
+Output 
+STUDENT PERFORMANCE ANALYSIS
+--------------------------------
+
+Student-wise Average Marks:
+
+  Name  Average
+Manish    85.00
+  Diya    91.67
+ Yusuf    71.00
+  Mahi    87.67
+ Kunal    65.67
+
+Top Performing Student:
+Name: Diya
+Average: 91.67
+
+Subject-wise Average Marks:
+Math       79.00
+Science    79.40
+English    82.20
+
+Students scoring above 75: 3
+
+Analysis completed successfully!
+'''
+
